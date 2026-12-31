@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027, My Janu ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff5fa2;--blush:#ffd1e6;--wine:#3a0620;--glow:0 0 8px #fff,0 0 22px #ff5fa2,0 0 48px #ff1f7a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Quicksand,sans-serif;color:#fff;text-align:center;overflow-x:hidden;background:var(--wine)}
+/* To use your own photo: save it as background.jpg next to this file */
+#bg{position:fixed;inset:0;z-index:-2;background:url("background.jpg") center/cover,radial-gradient(circle at 50% 35%,#c2306f,#6d0f3f 55%,#2a0318)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:1}
+section{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px}
+h1{font-size:clamp(2.2rem,9vw,6rem);line-height:1.1;text-shadow:var(--glow)}
+h1 span{display:inline-block;animation:rise 1s both,float 3s ease-in-out infinite}
+.janu{font-family:'Great Vibes',cursive;font-size:clamp(3.6rem,15vw,9rem);color:var(--blush);text-shadow:var(--glow);animation:beat 1.6s ease-in-out infinite;margin-top:12px}
+#popup{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:#2a0318b0;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.6s}
+#popup.show{opacity:1;visibility:visible}
+.box{max-width:440px;width:100%;padding:34px 22px;border:1px solid #ffb3d466;border-radius:28px;background:linear-gradient(160deg,#a81d5ee8,#4a0829f0);box-shadow:0 0 60px #ff3d8c99;transform:scale(.5);transition:.6s cubic-bezier(.2,1.6,.4,1)}
+.show .box{transform:scale(1)}
+.box h2{font:400 clamp(2.4rem,9vw,3.4rem)/1.3 'Great Vibes',cursive;text-shadow:var(--glow);margin-bottom:22px}
+button{font:700 1rem Quicksand,sans-serif;padding:12px 24px;margin:6px;border-radius:99px;border:1px solid #ffb3d4;background:#ffffff1a;color:#fff;cursor:pointer;transition:.3s}
+button:hover{transform:translateY(-3px);box-shadow:0 0 22px var(--pink)}
+button:focus-visible{outline:3px solid #fff}
+.main{background:var(--pink)}
+#letterSec{display:none}
+#letterSec.show{display:flex;animation:rise 1.2s both}
+.card{position:relative;max-width:660px;width:100%;padding:38px 24px;border-radius:24px;background:#fff4f9f2;color:#6b0f3c;box-shadow:0 0 50px #ff5fa2aa;text-align:left}
+.card i{position:absolute;font-style:normal;font-size:1.8rem;animation:beat 1.4s infinite,float 3s infinite}
+#letter{white-space:pre-wrap;overflow-wrap:break-word;line-height:1.9;font-size:clamp(1rem,3.6vw,1.15rem);font-weight:500}
+.forever{font:400 clamp(3rem,12vw,6rem) 'Great Vibes',cursive;text-shadow:var(--glow);margin-top:44px;opacity:0;transform:scale(.6);transition:1.5s}
+.forever.show{opacity:1;transform:scale(1);animation:beat 1.8s 1.5s infinite}
+#music{position:fixed;right:12px;bottom:12px;z-index:6;background:#8d1450dd}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.8)}}
+@keyframes float{50%{translate:0 -9px}}
+@keyframes beat{15%,45%{scale:1.07}30%{scale:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="fx"></canvas>
+
+<section>
+  <h1><span>HAPPY</span> <span style="animation-delay:.3s">NEW</span> <span style="animation-delay:.6s">YEAR</span></h1>
+  <div class="janu">MY JANU ❤️</div>
+</section>
+
+<div id="popup" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>HAPPY NEW YEAR MY SONA ❤️</h2>
+    <button id="close">Close</button>
+    <button id="surprise" class="main">Surprise 🎁</button>
+  </div>
+</div>
+
+<section id="letterSec">
+  <div class="card">
+    <i style="top:-16px;left:-6px">💖</i><i style="top:-18px;right:-4px">💕</i>
+    <i style="bottom:-16px;left:-4px">💗</i><i style="bottom:-18px;right:-6px">💘</i>
+    <p id="letter"></p>
+  </div>
+  <div class="forever" id="forever">Forever Yours ❤️</div>
+</section>
+
+<button id="music" aria-pressed="false">▶ Play music</button>
+
+<script>
+const $=id=>document.getElementById(id);
+const text=`Happy New Year My Jan.
+ato din amak sojjo korar jon o amr sob asa puron korar jon o tomak tnq . dak ta dakta tomar satha dui dui bosor kat ar dilam ami chi ai vabei jogra mara mari oviman korta kor ta amadar baki jibon ta par hoya jak . obos o jogra na hoila ro valo but jogra na hoila ki valobasa hy . sob sas amr tomar kasa ai bosor ar jon ak tai chaoya thak tumi amak onk onk basi valo basio pura ta bosor amak aktu buj e o r amr satha basi basi time spand kor e o thik asa sona ....................i love you so so much shirin`;
+
+/* Popup and typing */
+setTimeout(()=>{$('popup').classList.add('show');$('close').focus()},7000);
+let started=false;
+function openLetter(){
+  $('popup').classList.remove('show');
+  if(started)return; started=true;
+  $('letterSec').classList.add('show');
+  setTimeout(()=>$('letterSec').scrollIntoView({behavior:'smooth'}),300);
+  let i=0;
+  setTimeout(function type(){
+    $('letter').textContent=text.slice(0,++i);
+    if(i<text.length)setTimeout(type,18);else $('forever').classList.add('show');
+  },300);
+}
+$('close').onclick=openLetter;
+$('surprise').onclick=()=>{
+  openLetter(); play(true);
+  for(let k=0;k<8;k++)setTimeout(()=>burst(Math.random()*W,H*(.15+Math.random()*.45),true),k*350);
+};
+
+/* Hearts, sparkles, bokeh, fireworks */
+const c=$('fx'),x=c.getContext('2d');let W,H,parts=[];
+function size(){const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const floats=Array.from({length:W<600?55:100},(_,i)=>({x:rnd(0,W),y:rnd(0,H),s:rnd(4,i%9?14:34),v:rnd(.2,1),p:rnd(0,7),heart:i%2==0}));
+function heart(px,py,s){
+  x.beginPath();x.moveTo(px,py+s*.9);
+  x.bezierCurveTo(px-s*1.6,py-s*.2,px-s*.7,py-s*1.3,px,py-s*.4);
+  x.bezierCurveTo(px+s*.7,py-s*1.3,px+s*1.6,py-s*.2,px,py+s*.9);x.fill();
+}
+function burst(bx,by,isHeart){
+  const hue=rnd(310,370);
+  for(let i=0;i<70;i++){
+    const t=i/70*Math.PI*2,sp=rnd(2,5);
+    const vx=isHeart?16*Math.sin(t)**3/4:Math.cos(t)*sp;
+    const vy=isHeart?-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/4:Math.sin(t)*sp;
+    parts.push({x:bx,y:by,vx,vy,life:1,hue});
+  }
+}
+setInterval(()=>{if(!document.hidden)burst(rnd(W*.1,W*.9),rnd(H*.1,H*.5),Math.random()<.35)},1100);
+addEventListener('pointerdown',e=>burst(e.clientX,e.clientY,true));
+(function draw(t){
+  x.clearRect(0,0,W,H);
+  for(const f of floats){
+    f.y-=f.v;if(f.y<-40){f.y=H+40;f.x=rnd(0,W)}
+    const px=f.x+Math.sin(t/900+f.p)*18;
+    x.globalAlpha=f.s>16?.25:.5+.5*Math.sin(t/300+f.p);
+    x.fillStyle=f.heart?'#ff7ab5':'#fff0f7';x.shadowColor='#ff4f9a';x.shadowBlur=14;
+    if(f.heart)heart(px,f.y,f.s);else{x.beginPath();x.arc(px,f.y,f.s/5,0,7);x.fill()}
+  }
+  x.shadowBlur=0;
+  parts=parts.filter(p=>p.life>0);
+  for(const p of parts){
+    p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.04;p.life-=.012;
+    x.globalAlpha=Math.max(p.life,0);x.fillStyle=`hsl(${p.hue} 100% 72%)`;
+    x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill();
+  }
+  x.globalAlpha=1;requestAnimationFrame(draw);
+})(0);
+
+/* Soft original music-box melody, generated in the browser */
+let ac,timer,step=0;
+const notes=[523,659,784,988,880,784,659,698,587,698,880,784,698,659,587,494];
+function tone(f,dur,vol){
+  const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;
+  o.frequency.value=f;g.gain.setValueAtTime(0,n);
+  g.gain.linearRampToValueAtTime(vol,n+.03);g.gain.exponentialRampToValueAtTime(.001,n+dur);
+  o.connect(g).connect(ac.destination);o.start(n);o.stop(n+dur);
+}
+function play(on){
+  if(on===!!timer)return;
+  if(on){
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    timer=setInterval(()=>{
+      tone(notes[step%16],1.4,.12);
+      if(step%4==0)tone([131,110,87,98][(step/4)%4],2,.1);
+      step++;
+    },480);
+  }else{clearInterval(timer);timer=null}
+  $('music').textContent=on?'⏸ Pause music':'▶ Play music';
+  $('music').setAttribute('aria-pressed',on);
+}
+$('music').onclick=()=>play(!timer);
+</script>
+</body>
+</html>
